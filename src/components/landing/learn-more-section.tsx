@@ -21,7 +21,7 @@ const LEARN_MORE_ITEMS = [
         , since it also focused on partially being a chat client. You can view
         the source code or help contribute to the project on{" "}
         <a
-          href="https://github.com/rcwowo/peepochat"
+          href="https://github.com/peepochatapp/web"
           target="_blank"
           rel="noopener noreferrer"
         >

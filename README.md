@@ -26,10 +26,10 @@ To get up and running, make sure you've created a **public client type** app via
 
 ```sh
 # Clone the repo
-git clone https://github.com/rcwowo/peepochat
+git clone https://github.com/peepochatapp/web
 
 # Install dependencies
-cd peepochat && bun install
+cd web && bun install
 
 # Setup and add environment variables
 cp .env.example .env
