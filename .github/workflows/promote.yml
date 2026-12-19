@@ -71,4 +71,12 @@ jobs:
               tag -a "$RELEASE_TAG" "$GITHUB_SHA" -m "Peepochat $RELEASE_TAG"
           fi
           git push origin "refs/tags/$RELEASE_TAG"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes
+          fi
           echo "Released [$RELEASE_TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$RELEASE_TAG) at \`$GITHUB_SHA\` to [production](https://chat.rcw.lol)." >> "$GITHUB_STEP_SUMMARY"
