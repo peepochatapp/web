@@ -3,7 +3,17 @@ export type LandingEmoteProvider = "bttv" | "ffz" | "7tv"
 export type LandingEmote = {
   name: string
   url: string
+  stillUrl?: string
   provider: LandingEmoteProvider
+}
+
+export const LANDING_EMOTE_PROVIDERS: Record<
+  LandingEmoteProvider,
+  { name: string; icon: string }
+> = {
+  bttv: { name: "BetterTTV", icon: "/icons/bttv.svg" },
+  ffz: { name: "FrankerFaceZ", icon: "/icons/ffz.svg" },
+  "7tv": { name: "7TV", icon: "/icons/7tv.svg" },
 }
 
 const EMOTE_BASE = "/landing/emotes"
@@ -14,11 +24,6 @@ export const LANDING_EMOTES = {
     url: `${EMOTE_BASE}/KEKW.webp`,
     provider: "bttv",
   },
-  buh: {
-    name: "buh",
-    url: `${EMOTE_BASE}/buh.webp`,
-    provider: "7tv",
-  },
   MikuStare: {
     name: "MikuStare",
     url: `${EMOTE_BASE}/MikuStare.webp`,
@@ -27,6 +32,7 @@ export const LANDING_EMOTES = {
   jakeS: {
     name: "jakeS",
     url: `${EMOTE_BASE}/jakeS.webp`,
+    stillUrl: `${EMOTE_BASE}/still/jakeS.webp`,
     provider: "ffz",
   },
   Sadge: {
@@ -37,6 +43,7 @@ export const LANDING_EMOTES = {
   catJAM: {
     name: "catJAM",
     url: `${EMOTE_BASE}/catJAM.webp`,
+    stillUrl: `${EMOTE_BASE}/still/catJAM.webp`,
     provider: "bttv",
   },
   Jackass: {
@@ -52,65 +59,21 @@ export const LANDING_EMOTES = {
   om: {
     name: "om",
     url: `${EMOTE_BASE}/om.webp`,
+    stillUrl: `${EMOTE_BASE}/still/om.webp`,
     provider: "ffz",
   },
   ewphop: {
     name: "ewphop",
     url: `${EMOTE_BASE}/ewphop.webp`,
+    stillUrl: `${EMOTE_BASE}/still/ewphop.webp`,
     provider: "7tv",
   },
 } as const satisfies Record<string, LandingEmote>
 
-export type LandingEmoteKey = keyof typeof LANDING_EMOTES
+const EMOTES_BY_NAME: ReadonlyMap<string, LandingEmote> = new Map(
+  Object.values(LANDING_EMOTES).map((emote) => [emote.name, emote])
+)
 
-export const LANDING_EMOTE_PROVIDERS = [
-  {
-    id: "twitch" as const,
-    name: "Twitch",
-    shortName: "Twitch",
-    iconSrc: "/icons/twitch.svg",
-    accent: "#9146ff",
-    emoteKeys: [] as const satisfies readonly LandingEmoteKey[],
-    tagline: "Native global, subscriber, and channel emotes.",
-  },
-  {
-    id: "bttv" as const,
-    name: "BetterTTV",
-    shortName: "BTTV",
-    iconSrc: "/icons/bttv.svg",
-    accent: "#e91916",
-    emoteKeys: [
-      "KEKW",
-      "Sadge",
-      "catJAM",
-      "Jackass",
-    ] as const satisfies readonly LandingEmoteKey[],
-    tagline: "Global & channel emotes from the OG extension.",
-  },
-  {
-    id: "ffz" as const,
-    name: "FrankerFaceZ",
-    shortName: "FFZ",
-    iconSrc: "/icons/ffz.svg",
-    accent: "#9b59b6",
-    emoteKeys: [
-      "om",
-      "jakeS",
-      "widepeepoHappy",
-    ] as const satisfies readonly LandingEmoteKey[],
-    tagline: "Animated room emotes and custom sets.",
-  },
-  {
-    id: "7tv" as const,
-    name: "7TV",
-    shortName: "7TV",
-    iconSrc: "/icons/7tv.svg",
-    accent: "#00b5ad",
-    emoteKeys: [
-      "buh",
-      "MikuStare",
-      "ewphop",
-    ] as const satisfies readonly LandingEmoteKey[],
-    tagline: "The fastest-growing emote library on Twitch.",
-  },
-] as const
+export function findLandingEmote(name: string) {
+  return EMOTES_BY_NAME.get(name) ?? null
+}

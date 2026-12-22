@@ -6,9 +6,9 @@ export type LandingChannel = {
 }
 
 export const LANDING_CHANNELS = {
-  rcwOwO: {
-    displayName: "rcwOwO",
-    profileImageUrl: "/landing/channels/rcwowo.png",
+  rcwlol: {
+    displayName: "rcwlol",
+    profileImageUrl: "/landing/channels/rcwlol.png",
   },
   dhinkha: {
     displayName: "Dhinkha",
