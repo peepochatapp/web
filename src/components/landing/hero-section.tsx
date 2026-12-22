@@ -61,7 +61,7 @@ function HeroWindows() {
   return (
     <div ref={visibleRef} aria-hidden>
       <TiltStage planeRef={planeRef}>
-        <MockWindow className="mx-auto h-[36em] w-[94%] text-[12.5px] md:aspect-[1.95] md:h-auto md:w-[82%] lg:text-[clamp(12.5px,1vw,15px)]">
+        <MockWindow className="hero-enter hero-enter--window mx-auto h-[36em] w-[94%] text-[12.5px] [--enter-delay:240ms] md:aspect-[1.95] md:h-auto md:w-[82%] lg:text-[clamp(12.5px,1vw,15px)]">
           <MockAppBar unread={2} />
           <div className="mock-body">
             <MockSidebar />
@@ -99,11 +99,11 @@ function HeroWindows() {
         </MockWindow>
         <EmoteCardWindow
           emote={LANDING_EMOTES.catJAM}
-          className="hero-card hero-card--emote"
+          className="hero-card hero-card--emote hero-enter hero-enter--card [--enter-delay:520ms]"
         />
         <UserCardWindow
           profile={SAD_TACOS_PROFILE}
-          className="hero-card hero-card--user"
+          className="hero-card hero-card--user hero-enter hero-enter--card [--enter-delay:640ms]"
         />
       </TiltStage>
     </div>
@@ -117,16 +117,18 @@ export function HeroSection({
 }) {
   return (
     <section className="lp-section lp-section--green z-1 pt-[clamp(1.2rem,2.2vw,2.2rem)] pb-0">
-      <h1 className="lp-heading text-[clamp(3.1rem,8.4vw,8.4rem)] leading-[0.86]">
+      <h1 className="hero-enter lp-heading text-[clamp(3.1rem,8.4vw,8.4rem)] leading-[0.86]">
         The fast and attractive Twitch chat client.
       </h1>
       <div className="mt-[clamp(1.4rem,2.2vw,2rem)] flex flex-col items-start justify-between gap-x-12 gap-y-6 md:flex-row md:items-center">
-        <p className="lp-copy text-[1.3rem] leading-[1.35]">
+        <p className="hero-enter lp-copy text-[1.3rem] leading-[1.35] [--enter-delay:90ms]">
           Peepochat is a customizable Twitch chat client built from the ground
           up to have all the features you could want, without sacrificing on any
           of the looks.
         </p>
-        <DownloadButton downloads={downloads} />
+        <div className="hero-enter shrink-0 [--enter-delay:180ms]">
+          <DownloadButton downloads={downloads} />
+        </div>
       </div>
       <svg
         viewBox="0 0 1440 180"
