@@ -74,7 +74,7 @@ function writeQuery(
 
 function runSearch(query: string) {
   const parsed = parseChatSearchQuery(query)
-  const scope = resolveSearchChannelLogins(parsed, ["rcwowo"], SEARCH_CHANNELS)
+  const scope = resolveSearchChannelLogins(parsed, ["rcwlol"], SEARCH_CHANNELS)
   const active = isChatSearchQueryActive(parsed)
   const results = ENTRIES.flatMap((item) => {
     if (!active || !scope.includes(item.channel)) {

@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { useLandingMotion } from "@/hooks/landing/landing-motion"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import {
   formatChatTime,
   type LandingChatMessage,
@@ -49,7 +49,7 @@ export function useChatFeed({
   intervalMs?: number
   active: boolean
 }) {
-  const { paused, reducedMotion } = useLandingMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const seedCount = seed.length
   const [messages, setMessages] = React.useState<LandingChatMessage[]>(() =>
     createSeed(id, seed)
@@ -78,7 +78,7 @@ export function useChatFeed({
     setMessages(createSeed(id, seed))
   }, [id, seed, seedCount])
 
-  const running = active && !paused && !reducedMotion && pool !== undefined
+  const running = active && !reducedMotion && pool !== undefined
 
   React.useEffect(() => {
     if (!running || pool.length === 0) {

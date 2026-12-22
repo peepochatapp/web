@@ -63,7 +63,7 @@ describe("DemoPlayer", () => {
     player.stop()
   })
 
-  test("freezes while paused or off screen and then resumes", async () => {
+  test("freezes while off screen and then resumes", async () => {
     const player = createPlayer()
     let finished = false
     player.loop(async (demo) => {
@@ -72,15 +72,10 @@ describe("DemoPlayer", () => {
     })
 
     await advance(64)
-    player.setPaused(true)
-    await advance(1000)
-    expect(finished).toBe(false)
-    expect(frames.size).toBe(0)
-
-    player.setPaused(false)
     player.setVisible(false)
     await advance(1000)
     expect(finished).toBe(false)
+    expect(frames.size).toBe(0)
 
     player.setVisible(true)
     await advance(400)
@@ -104,10 +99,10 @@ describe("DemoPlayer", () => {
     expect(frames.size).toBe(0)
   })
 
-  test("playing a script replaces the loop and ignores the pause", async () => {
+  test("playing a script replaces the loop and runs off screen", async () => {
     const player = createPlayer()
     player.loop((demo) => demo.sleep(100))
-    player.setPaused(true)
+    player.setVisible(false)
 
     let progress = 0
     const played = player.play((demo) =>

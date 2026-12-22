@@ -96,7 +96,7 @@ export function MockSidebar() {
     <div className="mock-sidebar">
       <span className="mock-tile" data-active>
         <img
-          src={LANDING_CHANNELS.rcwOwO.profileImageUrl}
+          src={LANDING_CHANNELS.rcwlol.profileImageUrl}
           alt=""
           className="mock-tile-pair"
         />

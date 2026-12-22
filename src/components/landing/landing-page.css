@@ -1257,6 +1257,19 @@
     transform: translateX(2.5rem) scale(0.9);
   }
 
+  .hero-wave {
+    --wave-height: clamp(4.5rem, 12vw, 15rem);
+    position: absolute;
+    bottom: calc(var(--wave-height) * -0.4);
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: var(--wave-height);
+    background: var(--lp-green);
+    fill: var(--lp-tint);
+    pointer-events: none;
+  }
+
   .hero-card {
     position: absolute;
     box-shadow:
@@ -1337,10 +1350,6 @@
       grid-row: 2;
     }
   }
-}
-
-.lp-page[data-motion-paused] .tilt-stage-plane {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

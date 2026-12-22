@@ -128,7 +128,7 @@ function toToast(message: LandingChatMessage): Toast {
   return {
     id: message.id,
     person: message.chatter,
-    title: `${message.chatter.name} pinged you in #rcwOwO`,
+    title: `${message.chatter.name} pinged you in #rcwlol`,
     body: message.text,
   }
 }
@@ -257,7 +257,7 @@ export function PingsSection() {
               <div className="mock-body" aria-hidden>
                 <section className="mock-pane">
                   <MockPaneHeader
-                    channel={{ ...LANDING_CHANNELS.rcwOwO, live: true }}
+                    channel={{ ...LANDING_CHANNELS.rcwlol, live: true }}
                   />
                   <div className="mock-log">
                     {rows.map(({ message, ping }) => (
@@ -270,7 +270,7 @@ export function PingsSection() {
                       />
                     ))}
                   </div>
-                  <MockComposer channel="rcwOwO" />
+                  <MockComposer channel="rcwlol" />
                 </section>
               </div>
             </MockWindow>

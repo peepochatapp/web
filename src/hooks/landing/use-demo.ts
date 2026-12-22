@@ -1,16 +1,15 @@
 import * as React from "react"
 
-import { useLandingMotion } from "@/hooks/landing/landing-motion"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { DemoPlayer, type DemoScript } from "@/lib/landing/demo-player"
 
 export function useDemo<T extends HTMLElement>(script: DemoScript) {
-  const { paused, reducedMotion } = useLandingMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const stageRef = React.useRef<T>(null)
   const cursorRef = React.useRef<HTMLDivElement>(null)
   const playerRef = React.useRef<DemoPlayer | null>(null)
   const scriptRef = React.useRef(script)
   const takenOverRef = React.useRef(false)
-  const pausedRef = React.useRef(paused)
 
   React.useEffect(() => {
     scriptRef.current = script
@@ -26,7 +25,6 @@ export function useDemo<T extends HTMLElement>(script: DemoScript) {
       instant: reducedMotion,
     })
     playerRef.current = player
-    player.setPaused(pausedRef.current)
     if (!takenOverRef.current) {
       player.loop((demo) => scriptRef.current(demo))
     }
@@ -45,11 +43,6 @@ export function useDemo<T extends HTMLElement>(script: DemoScript) {
       playerRef.current = null
     }
   }, [reducedMotion])
-
-  React.useEffect(() => {
-    pausedRef.current = paused
-    playerRef.current?.setPaused(paused)
-  }, [paused])
 
   const takeOver = React.useCallback(() => {
     if (takenOverRef.current) {

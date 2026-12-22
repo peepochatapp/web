@@ -439,7 +439,7 @@ export function LinkPreviewsSection() {
         >
           <div className="mock-body">
             <section className="mock-pane">
-              <MockPaneHeader channel={LANDING_CHANNELS.rcwOwO} />
+              <MockPaneHeader channel={LANDING_CHANNELS.rcwlol} />
               <div className="mock-log [&_.mock-line]:py-[0.6em]">
                 {MESSAGES.map((message) => (
                   <MockLine key={message.id} message={message} />

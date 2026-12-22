@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { useLandingMotion } from "@/hooks/landing/landing-motion"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { cn } from "@/lib/utils"
 
 export function TiltStage({
@@ -16,8 +16,7 @@ export function TiltStage({
   className?: string
   children: React.ReactNode
 }) {
-  const { paused, reducedMotion } = useLandingMotion()
-  const still = paused || reducedMotion
+  const reducedMotion = usePrefersReducedMotion()
 
   const setTilt = (x: number, y: number) => {
     planeRef.current?.style.setProperty("--tilt-x", `${x.toFixed(2)}deg`)
@@ -25,7 +24,7 @@ export function TiltStage({
   }
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (still || event.pointerType !== "mouse") {
+    if (reducedMotion || event.pointerType !== "mouse") {
       return
     }
     const rect = event.currentTarget.getBoundingClientRect()

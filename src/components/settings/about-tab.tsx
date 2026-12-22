@@ -125,9 +125,9 @@ function DevelopedBySection() {
 
           <div className="min-w-0 flex-1 space-y-2">
             <div>
-              <p className="text-sm leading-tight font-semibold">rcwOwO</p>
+              <p className="text-sm leading-tight font-semibold">rcwlol</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Peepochat is built by myself, rcwOwO. I love to build tools for
+                Peepochat is built by myself, rcwlol. I love to build tools for
                 both Twitch streamers and viewers.
               </p>
             </div>

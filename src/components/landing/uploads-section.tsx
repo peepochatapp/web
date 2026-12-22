@@ -331,7 +331,7 @@ export function UploadsSection() {
           <div className="mock-body">
             <section ref={paneRef} className="mock-pane">
               <MockPaneHeader
-                channel={{ ...LANDING_CHANNELS.rcwOwO, live: true }}
+                channel={{ ...LANDING_CHANNELS.rcwlol, live: true }}
               />
               <div
                 className={cn(
@@ -370,7 +370,7 @@ export function UploadsSection() {
                 </div>
               </div>
               <MockComposer
-                channel="rcwOwO"
+                channel="rcwlol"
                 sendButton={
                   <button
                     ref={sendRef}

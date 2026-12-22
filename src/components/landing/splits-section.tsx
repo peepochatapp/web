@@ -37,7 +37,7 @@ import {
 } from "@/lib/landing/split-geometry"
 
 const CHANNELS_BY_LOGIN: Record<string, LandingChannel> = {
-  rcwowo: LANDING_CHANNELS.rcwOwO,
+  rcwlol: LANDING_CHANNELS.rcwlol,
   dhinkha: LANDING_CHANNELS.dhinkha,
   toastercat_: LANDING_CHANNELS.toastercat,
   xrayc4: LANDING_CHANNELS.xrayc4,

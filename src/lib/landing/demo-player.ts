@@ -184,7 +184,6 @@ export class DemoPlayer {
   private cursorPoint: DemoPoint | null = null
   private run: DemoRun | null = null
   private visible = false
-  private paused = false
 
   constructor(
     stage: HTMLElement,
@@ -226,13 +225,8 @@ export class DemoPlayer {
     this.run?.resume()
   }
 
-  setPaused(paused: boolean) {
-    this.paused = paused
-    this.run?.resume()
-  }
-
   canAdvance(userInitiated: boolean) {
-    return userInitiated || (this.visible && !this.paused)
+    return userInitiated || this.visible
   }
 
   showCursor(): DemoPoint {

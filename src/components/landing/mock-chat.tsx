@@ -7,7 +7,7 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { useLandingMotion } from "@/hooks/landing/landing-motion"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import type { PingMatchRange } from "@/lib/highlights/highlight-rules"
 import { LANDING_BADGES } from "@/lib/landing/landing-badges"
 import type { LandingChannel } from "@/lib/landing/landing-channels"
@@ -29,12 +29,11 @@ export function MockEmote({
   emote: LandingEmote
   className?: string
 }) {
-  const { paused, reducedMotion } = useLandingMotion()
-  const still = paused || reducedMotion
+  const reducedMotion = usePrefersReducedMotion()
 
   return (
     <img
-      src={still ? (emote.stillUrl ?? emote.url) : emote.url}
+      src={reducedMotion ? (emote.stillUrl ?? emote.url) : emote.url}
       alt={emote.name}
       title={emote.name}
       className={className}

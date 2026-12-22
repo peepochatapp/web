@@ -68,7 +68,7 @@ function HeroWindows() {
             <div className="mock-panes">
               <section className="mock-pane">
                 <MockPaneHeader
-                  channel={{ ...LANDING_CHANNELS.rcwOwO, live: true }}
+                  channel={{ ...LANDING_CHANNELS.rcwlol, live: true }}
                 />
                 <div className="mock-log">
                   {left.messages.map((message) => (
@@ -79,7 +79,7 @@ function HeroWindows() {
                     />
                   ))}
                 </div>
-                <MockComposer channel="rcwOwO" />
+                <MockComposer channel="rcwlol" />
               </section>
               <section className="mock-pane max-sm:hidden">
                 <MockPaneHeader channel={LANDING_CHANNELS.dhinkha} />
@@ -116,7 +116,7 @@ export function HeroSection({
   downloads: DesktopDownloadState
 }) {
   return (
-    <section className="lp-section lp-section--green z-1 flex min-h-[calc(100svh-var(--lp-header))] flex-col pt-[clamp(1.2rem,2.2vw,2.2rem)] pb-0">
+    <section className="lp-section lp-section--green z-1 pt-[clamp(1.2rem,2.2vw,2.2rem)] pb-0">
       <h1 className="lp-heading text-[clamp(3.1rem,8.4vw,8.4rem)] leading-[0.86]">
         The fast and attractive Twitch chat client.
       </h1>
@@ -128,7 +128,15 @@ export function HeroSection({
         </p>
         <DownloadButton downloads={downloads} />
       </div>
-      <div className="relative mt-auto -mb-24 pt-[clamp(4rem,5vw,5rem)] lg:-mb-32">
+      <svg
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        className="hero-wave"
+        aria-hidden
+      >
+        <path d="M0 108C170 108 290 0 490 0C740 0 860 180 1110 180C1260 180 1330 108 1440 108V181H0Z" />
+      </svg>
+      <div className="relative -mb-24 pt-[clamp(5.5rem,7.5vw,7.5rem)] lg:-mb-32">
         <HeroWindows />
       </div>
     </section>

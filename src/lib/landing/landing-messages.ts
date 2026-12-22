@@ -21,13 +21,13 @@ const C = LANDING_CHATTERS
 export const SEARCH_LOG: readonly LandingLogEntry[] = [
   {
     chatter: C.dhinkha,
-    channel: "rcwowo",
+    channel: "rcwlol",
     time: "21:03",
     text: "the boss fight is starting! catJAM",
   },
   {
     chatter: C.realviewer,
-    channel: "rcwowo",
+    channel: "rcwlol",
     time: "21:05",
     text: "wait that boss has three phases??",
   },
@@ -39,7 +39,7 @@ export const SEARCH_LOG: readonly LandingLogEntry[] = [
   },
   {
     chatter: C.clipd,
-    channel: "rcwowo",
+    channel: "rcwlol",
     time: "21:09",
     text: "clipped it https://clips.twitch.tv/SleepyBoss",
   },
@@ -58,13 +58,13 @@ export const SEARCH_LOG: readonly LandingLogEntry[] = [
   },
   {
     chatter: C.dhinkha,
-    channel: "rcwowo",
+    channel: "rcwlol",
     time: "21:14",
     text: "ok that boss was actually hard Sadge",
   },
   {
     chatter: C.xrayc4,
-    channel: "rcwowo",
+    channel: "rcwlol",
     time: "21:15",
     text: "boss clip of the year KEKW",
   },
@@ -84,7 +84,7 @@ export const SEARCH_LOG: readonly LandingLogEntry[] = [
 ]
 
 export const SEARCH_CHANNELS = [
-  { login: "rcwowo", displayName: "rcwOwO" },
+  { login: "rcwlol", displayName: "rcwlol" },
   { login: "dhinkha", displayName: "Dhinkha" },
   { login: "toastercat_", displayName: "toastercat_" },
   { login: "xrayc4", displayName: "XRayC4" },
@@ -123,7 +123,7 @@ export function toTwitchMessage(
 
   return {
     id,
-    channel: entry.channel ?? "rcwowo",
+    channel: entry.channel ?? "rcwlol",
     roomId: null,
     sourceRoomId: null,
     userId: null,
