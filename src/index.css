@@ -642,18 +642,6 @@
   font-family: var(--font-landing-display);
 }
 
-@utility animate-landing-fade-up {
-  animation: landing-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@utility animate-landing-fade-up-short {
-  animation: landing-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@utility animate-landing-mockup-float {
-  animation: landing-mockup-float 7s ease-in-out infinite;
-}
-
 @keyframes chat-jump-highlight {
   0%,
   45% {
