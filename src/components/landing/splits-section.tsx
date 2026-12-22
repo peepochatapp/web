@@ -413,14 +413,16 @@ export function SplitsSection() {
                 takeOver()
                 applyPreset(index)
               }}
-              className="group relative h-12 w-16 cursor-pointer overflow-hidden rounded-md border-[2.5px] border-(--lp-ink) hover:bg-(--lp-ink)/10 aria-pressed:bg-(--lp-ink)"
+              className="group relative h-12 w-16 cursor-pointer rounded-md"
             >
               {getSplitGeometry(preset.layout).panes.map((entry) => (
                 <span
                   key={entry.channel}
-                  className="absolute border-[1.25px] border-(--lp-ink) group-aria-pressed:border-(--lp-green)"
+                  className="absolute p-px"
                   style={toStyle(entry.rect)}
-                />
+                >
+                  <span className="block size-full rounded-[5px] border-2 border-(--lp-ink) group-hover:bg-(--lp-ink)/10 group-aria-pressed:bg-(--lp-ink)" />
+                </span>
               ))}
             </button>
           ))}
