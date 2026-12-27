@@ -107,7 +107,12 @@ export function SearchSection() {
     await demo.sleep(1200)
   })
 
-  const { filters, remainder } = splitCommittedSearchQuery(query)
+  const { filters, remainder: trimmedRemainder } =
+    splitCommittedSearchQuery(query)
+  const remainder =
+    filters.length > 0 && trimmedRemainder !== "" && /\s$/.test(query)
+      ? `${trimmedRemainder} `
+      : trimmedRemainder
   const { scope, active, results } = runSearch(query)
 
   const update = (next: string) => {

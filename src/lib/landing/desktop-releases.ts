@@ -69,12 +69,12 @@ export function selectDesktopDownloads(
 }
 
 export function readCachedDesktopDownloads(
-  storage: Storage,
+  getStorage: () => Storage,
   now: number
 ): DesktopDownloads | null {
   try {
     const cached = cacheSchema.parse(
-      JSON.parse(storage.getItem(CACHE_KEY) ?? "null")
+      JSON.parse(getStorage().getItem(CACHE_KEY) ?? "null")
     )
     const age = now - cached.savedAt
     return age >= 0 && age < CACHE_TTL_MS ? cached.downloads : null
@@ -84,12 +84,12 @@ export function readCachedDesktopDownloads(
 }
 
 function cacheDesktopDownloads(
-  storage: Storage,
+  getStorage: () => Storage,
   downloads: DesktopDownloads,
   now: number
 ) {
   try {
-    storage.setItem(CACHE_KEY, JSON.stringify({ savedAt: now, downloads }))
+    getStorage().setItem(CACHE_KEY, JSON.stringify({ savedAt: now, downloads }))
   } catch {
     return
   }
@@ -119,7 +119,7 @@ export async function fetchDesktopDownloads(
   const downloads = selectDesktopDownloads(releases)
 
   if (Object.keys(downloads).length > 0) {
-    cacheDesktopDownloads(window.sessionStorage, downloads, Date.now())
+    cacheDesktopDownloads(() => window.sessionStorage, downloads, Date.now())
   }
 
   return downloads

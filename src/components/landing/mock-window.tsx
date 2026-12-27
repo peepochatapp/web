@@ -25,7 +25,13 @@ export function MockWindow({
   )
 }
 
-export function MockWindowControls({ onClose }: { onClose?: () => void }) {
+export function MockWindowControls({
+  onClose,
+  closeLabel = "Close the example window",
+}: {
+  onClose?: () => void
+  closeLabel?: string
+}) {
   return (
     <>
       <span className="mock-icon">
@@ -37,7 +43,7 @@ export function MockWindowControls({ onClose }: { onClose?: () => void }) {
       {onClose ? (
         <button
           type="button"
-          aria-label="Close the example window"
+          aria-label={closeLabel}
           data-window-close
           onClick={onClose}
           className="mock-icon cursor-pointer hover:bg-[#dc2626] hover:text-white"

@@ -53,10 +53,15 @@ export function useDemo<T extends HTMLElement>(script: DemoScript) {
     return true
   }, [])
 
+  const stop = React.useCallback(() => {
+    takenOverRef.current = true
+    playerRef.current?.stop()
+  }, [])
+
   const play = React.useCallback((next: DemoScript) => {
     takenOverRef.current = true
     return playerRef.current?.play(next) ?? Promise.resolve(false)
   }, [])
 
-  return { stageRef, cursorRef, takeOver, play }
+  return { stageRef, cursorRef, takeOver, stop, play }
 }

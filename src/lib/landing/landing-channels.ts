@@ -25,3 +25,7 @@ export const LANDING_CHANNELS = {
     profileImageUrl: "/landing/channels/xrayc4.png",
   },
 } as const satisfies Record<string, LandingChannel>
+
+export function toChannelPerson(channel: LandingChannel) {
+  return { name: channel.displayName, avatarUrl: channel.profileImageUrl }
+}

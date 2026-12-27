@@ -107,7 +107,6 @@ type PreviewPhase = "loading" | "ready" | "closing"
 const TRAVEL_MS = 850
 const PULSE_LAG = 0.1
 const CLOSE_MS = 200
-const NARROW_WIDTH = 560
 const CARD_GAP = 8
 
 function getOffsetRect(stage: HTMLElement, element: HTMLElement) {
@@ -138,7 +137,7 @@ function getWires(stage: HTMLElement) {
     }
     const to = getOffsetRect(stage, node)
 
-    if (stage.offsetWidth < NARROW_WIDTH) {
+    if (to.left < frame.right) {
       const x = frame.left + 38 - index * 10
       return `M${x} ${frame.bottom}V${to.middle - 8}Q${x} ${to.middle} ${x + 8} ${to.middle}H${to.left - 4}`
     }

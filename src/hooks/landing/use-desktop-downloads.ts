@@ -23,7 +23,7 @@ export function useDesktopDownloads(): DesktopDownloadState {
     detectDesktopPlatform(readPlatformHints(navigator))
   )
   const [downloads, setDownloads] = React.useState<DesktopDownloads | null>(
-    () => readCachedDesktopDownloads(window.sessionStorage, Date.now())
+    () => readCachedDesktopDownloads(() => window.sessionStorage, Date.now())
   )
 
   const pending = downloads === null

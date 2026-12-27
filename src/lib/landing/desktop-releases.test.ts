@@ -85,11 +85,11 @@ describe("fetchDesktopDownloads", () => {
     expect(calls).toHaveLength(1)
     expect(downloads.linux).toContain("/v1.0.0/")
     expect(
-      readCachedDesktopDownloads(window.sessionStorage, Date.now())
+      readCachedDesktopDownloads(() => window.sessionStorage, Date.now())
     ).toEqual(downloads)
     expect(
       readCachedDesktopDownloads(
-        window.sessionStorage,
+        () => window.sessionStorage,
         Date.now() + 60 * 60 * 1000
       )
     ).toBeNull()
@@ -116,10 +116,20 @@ describe("fetchDesktopDownloads", () => {
 })
 
 describe("readCachedDesktopDownloads", () => {
+  test("returns nothing when the browser blocks storage", () => {
+    expect(
+      readCachedDesktopDownloads(() => {
+        throw new DOMException("Access is denied", "SecurityError")
+      }, 0)
+    ).toBeNull()
+  })
+
   test("ignores corrupt or untrusted entries", () => {
     const key = "peepochat:landing:desktop-downloads"
     window.sessionStorage.setItem(key, "{")
-    expect(readCachedDesktopDownloads(window.sessionStorage, 0)).toBeNull()
+    expect(
+      readCachedDesktopDownloads(() => window.sessionStorage, 0)
+    ).toBeNull()
 
     window.sessionStorage.setItem(
       key,
@@ -128,6 +138,8 @@ describe("readCachedDesktopDownloads", () => {
         downloads: { windows: "https://example.com/setup.exe" },
       })
     )
-    expect(readCachedDesktopDownloads(window.sessionStorage, 1)).toBeNull()
+    expect(
+      readCachedDesktopDownloads(() => window.sessionStorage, 1)
+    ).toBeNull()
   })
 })

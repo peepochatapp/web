@@ -61,6 +61,32 @@
   }
 }
 
+@keyframes player-pane-enter {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes player-chat-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+}
+
+@keyframes stream-drift-first {
+  50% {
+    transform: translate(38%, 26%) scale(1.25);
+  }
+}
+
+@keyframes stream-drift-second {
+  50% {
+    transform: translate(-34%, -30%) scale(0.85);
+  }
+}
+
 @layer components {
   .lp-page {
     --lp-font:
@@ -247,6 +273,7 @@
     --mock-muted-foreground: oklch(0.74 0.0247 163);
     --mock-chat: oklch(0.17 0.0182 162);
     --mock-line: rgb(255 255 255 / 10%);
+    --lp-focus: #ffffff;
     position: relative;
     overflow-anchor: none;
     background: var(--mock-background);
@@ -408,7 +435,7 @@
     z-index: 1;
   }
 
-  .mock-tile-pair:last-child {
+  .mock-tile-pair + .mock-tile-pair {
     right: 0.12em;
   }
 
@@ -827,8 +854,8 @@
   }
 
   .split-demo {
+    position: relative;
     overflow: hidden;
-    border-radius: 0.9rem;
   }
 
   .split-demo .mock-pane {
@@ -935,6 +962,350 @@
     background: var(--mock-card);
     box-shadow: 0 0.8em 2em rgb(0 0 0 / 50%);
     pointer-events: none;
+  }
+
+  .player-frame {
+    height: 38rem;
+  }
+
+  .player-sidebar {
+    gap: 0.65em;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .player-mode {
+    display: grid;
+    align-content: start;
+    padding-top: 0.9rem;
+    border-top: 3px solid rgb(6 23 15 / 25%);
+    color: rgb(6 23 15 / 75%);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .player-mode:is(:hover, [aria-pressed="true"]) {
+    color: var(--lp-ink);
+  }
+
+  .player-mode[aria-pressed="true"] {
+    border-color: var(--lp-ink);
+  }
+
+  .player-popout {
+    --popout-width: 66%;
+    position: absolute;
+    z-index: 10;
+    width: var(--popout-width);
+    animation: player-pane-enter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .player-popout .mock-window {
+    box-shadow: 0 1rem 2.6rem rgb(0 0 0 / 65%);
+  }
+
+  .player-popout .mock-bar {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .player-popout .mock-bar:active {
+    cursor: grabbing;
+  }
+
+  .player-popout .stream-scene {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .player-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .player-board {
+    flex: none;
+    aspect-ratio: 16 / 11;
+    max-height: 20rem;
+    background: #000000;
+  }
+
+  .player-board .mock-pane {
+    container-type: inline-size;
+    background: #000000;
+    animation: player-pane-enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .player-chat {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    border-top: 1px solid var(--mock-line);
+    background: var(--mock-chat);
+  }
+
+  @media (min-width: 48rem) {
+    .player-frame {
+      height: clamp(27rem, 40vw, 37.5rem);
+    }
+
+    .player-popout {
+      --popout-width: 42%;
+    }
+
+    .player-main {
+      flex-direction: row;
+    }
+
+    .player-board {
+      flex: 1;
+      aspect-ratio: auto;
+      max-height: none;
+      min-width: 0;
+    }
+
+    .player-chat {
+      flex: 0 0 27%;
+      min-width: 17em;
+      border-top: 0;
+      border-left: 1px solid var(--mock-line);
+    }
+  }
+
+  .player-chat:only-child {
+    flex: 1;
+    border: 0;
+  }
+
+  .player-chat > .mock-log > div {
+    animation: player-chat-enter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .player-pane-header {
+    transition:
+      height 0.45s cubic-bezier(0.3, 0.85, 0.3, 1),
+      opacity 0.25s;
+  }
+
+  .player-pane-header[inert] {
+    height: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .player-button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.1em;
+    height: 1.9em;
+    padding: 0 0.35em;
+    border-radius: 0.45em;
+    color: var(--mock-muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .player-button:hover,
+  .player-button[aria-expanded="true"] {
+    background: rgb(255 255 255 / 10%);
+    color: #ffffff;
+  }
+
+  .player-viewers {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3em;
+    color: #ff6b6b;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (max-width: 13rem) {
+    .player-pane-header .player-viewers {
+      display: none;
+    }
+  }
+
+  .player-menu {
+    position: absolute;
+    top: 3em;
+    right: 0.5em;
+    z-index: 10;
+    width: 17em;
+    max-width: calc(100% - 1em);
+    padding: 0.35em;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 0.65em;
+    background: var(--mock-card);
+    box-shadow: 0 1em 2.2em rgb(0 0 0 / 50%);
+    transform-origin: 85% 0;
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      visibility 0.15s;
+  }
+
+  .player-menu[data-closed] {
+    opacity: 0;
+    scale: 0.95;
+    visibility: hidden;
+  }
+
+  .player-menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+    padding: 0.35em 0.5em;
+    border-radius: 0.4em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .player-menu button:is(:hover, [data-active]) {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .player-channel {
+    cursor: pointer;
+  }
+
+  .player-channel-add {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: rgb(0 0 0 / 60%);
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .player-channel:is(:hover, :focus-visible, [data-highlighted])
+    .player-channel-add {
+    opacity: 1;
+  }
+
+  .player-tile-badge {
+    position: absolute;
+    right: -0.25em;
+    bottom: -0.25em;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 9em;
+    background: var(--mock-primary);
+    box-shadow: 0 0 0 2px var(--mock-card);
+    color: var(--mock-primary-foreground);
+  }
+
+  .mock .player-tile-badge svg {
+    width: 0.7em;
+    height: 0.7em;
+  }
+
+  .stream-scene {
+    container-type: size;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    background: #000000;
+  }
+
+  .stream-scene-video {
+    position: relative;
+    isolation: isolate;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--scene-base);
+  }
+
+  .stream-scene-video::before,
+  .stream-scene-video::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 110%;
+    aspect-ratio: 1;
+  }
+
+  .stream-scene-video::before {
+    top: -70%;
+    left: -40%;
+    background: radial-gradient(
+      closest-side,
+      var(--scene-first),
+      transparent
+    );
+    animation: stream-drift-first 11s ease-in-out infinite;
+  }
+
+  .stream-scene-video::after {
+    right: -35%;
+    bottom: -75%;
+    background: radial-gradient(
+      closest-side,
+      var(--scene-second),
+      transparent
+    );
+    animation: stream-drift-second 14s ease-in-out infinite;
+  }
+
+  .stream-scene-video[data-paused]::before,
+  .stream-scene-video[data-paused]::after {
+    animation-play-state: paused;
+  }
+
+  .stream-scene-live {
+    position: absolute;
+    top: 0.8em;
+    left: 0.8em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.25em 0.75em;
+    border-radius: 9em;
+    background: rgb(0 0 0 / 65%);
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+
+  .stream-scene-live::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 9em;
+    background: #ff4d4d;
+  }
+
+  .stream-scene-camera {
+    position: absolute;
+    right: 4%;
+    bottom: 6%;
+    width: 19%;
+    aspect-ratio: 4 / 3;
+    border: 2px solid #ffffff;
+    border-radius: 0.4em;
+    object-fit: cover;
   }
 
   .preview-card {

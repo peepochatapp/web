@@ -8,6 +8,7 @@ import { LandingHeader } from "@/components/landing/landing-header"
 import { LinkPreviewsSection } from "@/components/landing/link-previews-section"
 import { MoreFeaturesSection } from "@/components/landing/more-features-section"
 import { PingsSection } from "@/components/landing/pings-section"
+import { PlayerSection } from "@/components/landing/player-section"
 import { QuestionsSection } from "@/components/landing/questions-section"
 import { SearchSection } from "@/components/landing/search-section"
 import { SplitsSection } from "@/components/landing/splits-section"
@@ -28,6 +29,7 @@ export function LandingPage() {
         <SplitsSection />
         <PingsSection />
         <SearchSection />
+        <PlayerSection />
         <UploadsSection />
         <LinkPreviewsSection />
         <MoreFeaturesSection />

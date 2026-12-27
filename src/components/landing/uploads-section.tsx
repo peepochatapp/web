@@ -179,16 +179,18 @@ export function UploadsSection() {
   )
 
   const beginInteraction = () => {
-    if (takeOver()) {
+    const interrupted = takeOver()
+    if (interrupted) {
       reset()
     }
+    return interrupted
   }
 
   const busy = progress !== null
 
   const handleSend = () => {
-    beginInteraction()
-    if (busy) {
+    const interrupted = beginInteraction()
+    if (busy && !interrupted) {
       return
     }
     const files =
@@ -197,7 +199,11 @@ export function UploadsSection() {
         : [SAMPLE_FILES[0]!]
     if (attachments.length === 0) {
       attach(SAMPLE_FILES[0]!)
+    } else {
+      setAttachments(attachments)
     }
+    setDraft(draft)
+    setCaptionFirst(captionFirst)
     setProgress(0)
     void play((demo) => upload(demo, files, draft, captionFirst))
   }
@@ -303,8 +309,8 @@ export function UploadsSection() {
                   if (suppressClickRef.current) {
                     return
                   }
-                  beginInteraction()
-                  if (!busy) {
+                  const interrupted = beginInteraction()
+                  if (!busy || interrupted) {
                     attach(file)
                   }
                 }}
