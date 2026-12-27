@@ -6,7 +6,6 @@ import {
   MockLine,
   MockPaneHeader,
 } from "@/components/landing/mock-chat"
-import { MockCursor } from "@/components/landing/mock-cursor"
 import { useChatFeed } from "@/hooks/landing/use-chat-feed"
 import { useDemo } from "@/hooks/landing/use-demo"
 import { useIntersectionVisible } from "@/hooks/use-intersection-visible"
@@ -111,6 +110,7 @@ const PRESETS: readonly LayoutPreset[] = [
 
 const WIDE_PRESET = 0
 const NARROW_PRESET = 2
+const ROTATE_INTERVAL_MS = 3500
 
 function toStyle(rect: PercentRect): React.CSSProperties {
   return {
@@ -260,73 +260,13 @@ export function SplitsSection() {
     return target
   }
 
-  const { stageRef, cursorRef, takeOver } = useDemo<HTMLDivElement>(
-    async (demo) => {
-      const { stage } = demo
-      const header = (login: string) =>
-        stage.querySelector<HTMLElement>(`[data-pane-header="${login}"]`)
-      const at = (x: number, y: number) => ({
-        x: (stage.offsetWidth * x) / 100,
-        y: (stage.offsetHeight * y) / 100,
-      })
-
-      const dragPane = async (login: string, x: number, y: number) => {
-        await demo.moveTo(header(login), { anchor: { x: 0.3 } })
-        await demo.press()
-        let target: SplitDropTarget | null = null
-        try {
-          await demo.moveTo(at(x, y), {
-            duration: 1300,
-            onMove: (point) => {
-              target = trackDrag(login, point.x, point.y)
-            },
-          })
-          await demo.sleep(350)
-        } finally {
-          setDrag(null)
-        }
-        if (target) {
-          const { channel, edge } = target as SplitDropTarget
-          move(login, channel, edge)
-        }
-        await demo.sleep(1300)
-      }
-
-      const narrow = stage.offsetWidth < 560
-      applyPreset(narrow ? NARROW_PRESET : WIDE_PRESET)
-      await demo.sleep(1800)
-
-      if (narrow) {
-        await dragPane(FIRST, 50, 96)
-        demo.hideCursor()
-        await demo.sleep(1400)
-        applyPreset(3)
-        await demo.sleep(2600)
-        return
-      }
-
-      const divider = getSplitGeometry(layoutRef.current).dividers[0]!
-      await demo.moveTo(at(divider.position, 50))
-      await demo.press()
-      setActiveDivider(dividerKey(divider))
-      try {
-        await demo.moveTo(at(38, 50), {
-          duration: 1100,
-          onMove: (point) => resize([], 0, (point.x / stage.offsetWidth) * 100),
-        })
-      } finally {
-        setActiveDivider(null)
-      }
-      await demo.sleep(500)
-
-      await dragPane(THIRD, 3, 60)
-      await dragPane(SECOND, 50, 96)
-      demo.hideCursor()
-      await demo.sleep(1000)
-      applyPreset(3)
-      await demo.sleep(3200)
-    }
-  )
+  const { stageRef, takeOver } = useDemo<HTMLDivElement>(async (demo) => {
+    await demo.sleep(ROTATE_INTERVAL_MS)
+    const current = PRESETS.findIndex(
+      (preset) => preset.layout === layoutRef.current
+    )
+    applyPreset((current + 1) % PRESETS.length)
+  })
 
   const startPaneDrag = (
     login: string,
@@ -484,6 +424,7 @@ export function SplitsSection() {
                         width: `${divider.bounds.width}%`,
                       }
                 }
+                onFocus={takeOver}
                 onPointerDown={(event) => {
                   if (event.button !== 0) {
                     return
@@ -545,7 +486,6 @@ export function SplitsSection() {
               {dragChannel.displayName}
             </div>
           ) : null}
-          <MockCursor ref={cursorRef} />
         </div>
       </div>
     </section>
