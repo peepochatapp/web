@@ -248,6 +248,7 @@
     --mock-chat: oklch(0.17 0.0182 162);
     --mock-line: rgb(255 255 255 / 10%);
     position: relative;
+    overflow-anchor: none;
     background: var(--mock-background);
     color: #fafafa;
     font:
