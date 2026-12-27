@@ -6,9 +6,9 @@ export type LandingChannel = {
 }
 
 export const LANDING_CHANNELS = {
-  rcwOwO: {
-    displayName: "rcwOwO",
-    profileImageUrl: "/landing/channels/rcwowo.png",
+  rcwlol: {
+    displayName: "rcwlol",
+    profileImageUrl: "/landing/channels/rcwlol.png",
   },
   dhinkha: {
     displayName: "Dhinkha",
@@ -25,3 +25,7 @@ export const LANDING_CHANNELS = {
     profileImageUrl: "/landing/channels/xrayc4.png",
   },
 } as const satisfies Record<string, LandingChannel>
+
+export function toChannelPerson(channel: LandingChannel) {
+  return { name: channel.displayName, avatarUrl: channel.profileImageUrl }
+}

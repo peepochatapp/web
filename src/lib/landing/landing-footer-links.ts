@@ -4,10 +4,11 @@ export type LandingFooterLink = {
 }
 
 export const RCW_URL = "https://rcw.lol"
+export const GITHUB_ORG_URL = "https://github.com/peepochatapp"
 
 export const LANDING_FOOTER_LINKS: LandingFooterLink[] = [
   { href: "https://bsky.app/profile/rcw.lol", label: "Bluesky" },
-  { href: "https://github.com/peepochatapp/web", label: "Source Code" },
+  { href: GITHUB_ORG_URL, label: "Source Code" },
   { href: "riley@rcw.lol", label: "Support Email" },
 ]
 
