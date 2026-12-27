@@ -17,6 +17,11 @@ import { UserCardWindow } from "@/components/landing/user-card-window"
 import { useChatFeed } from "@/hooks/landing/use-chat-feed"
 import type { DesktopDownloadState } from "@/hooks/landing/use-desktop-downloads"
 import { useIntersectionVisible } from "@/hooks/use-intersection-visible"
+import {
+  INITIAL_HERO_STACK,
+  raiseHeroWindow,
+  type HeroWindowId,
+} from "@/lib/landing/hero-window-stack"
 import { LANDING_CHANNELS } from "@/lib/landing/landing-channels"
 import {
   LEFT_CHAT_POOL,
@@ -42,6 +47,7 @@ const RIGHT_POOL = rotatePool(RIGHT_CHAT_POOL, 4)
 
 function HeroWindows() {
   const planeRef = React.useRef<HTMLDivElement>(null)
+  const [stack, setStack] = React.useState(INITIAL_HERO_STACK)
   const { ref: visibleRef, visible } = useIntersectionVisible<HTMLDivElement>()
   const left = useChatFeed({
     id: "hero-left",
@@ -58,10 +64,19 @@ function HeroWindows() {
     active: visible,
   })
 
+  const stackProps = (id: HeroWindowId) => ({
+    "data-front": stack.at(-1) === id || undefined,
+    style: { "--stack-level": stack.indexOf(id) - 1 } as React.CSSProperties,
+    onClick: () => setStack((current) => raiseHeroWindow(current, id)),
+  })
+
   return (
     <div ref={visibleRef} aria-hidden>
-      <TiltStage planeRef={planeRef}>
-        <MockWindow className="hero-enter hero-enter--window mx-auto h-[36em] w-[94%] text-[12.5px] [--enter-delay:240ms] md:aspect-[1.95] md:h-auto md:w-[82%] lg:text-[clamp(12.5px,1vw,15px)]">
+      <TiltStage planeRef={planeRef} restX={3} restY={-4}>
+        <MockWindow
+          {...stackProps("main")}
+          className="hero-window hero-enter hero-enter--window mx-auto h-[36em] w-[94%] text-[12.5px] [--enter-delay:240ms] md:-ml-[1%] md:aspect-[1.95] md:h-auto md:w-[80%] lg:text-[clamp(12.5px,1vw,15px)]"
+        >
           <MockAppBar unread={2} />
           <div className="mock-body">
             <MockSidebar />
@@ -98,12 +113,14 @@ function HeroWindows() {
           </div>
         </MockWindow>
         <EmoteCardWindow
+          {...stackProps("emote")}
           emote={LANDING_EMOTES.catJAM}
-          className="hero-card hero-card--emote hero-enter hero-enter--card [--enter-delay:520ms]"
+          className="hero-window hero-card hero-card--emote hero-enter hero-enter--card [--enter-delay:520ms]"
         />
         <UserCardWindow
+          {...stackProps("user")}
           profile={SAD_TACOS_PROFILE}
-          className="hero-card hero-card--user hero-enter hero-enter--card [--enter-delay:640ms]"
+          className="hero-window hero-card hero-card--user hero-enter hero-enter--card [--enter-delay:640ms]"
         />
       </TiltStage>
     </div>
